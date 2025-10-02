@@ -1,0 +1,139 @@
+# ====================================
+# Autonomous Car Research - .gitignore
+# 포트폴리오용: 중요 결과물은 포함!
+# ====================================
+
+# ========== 데이터셋 (제외) ==========
+datasets/
+data/
+!datasets/samples/  # 샘플 이미지는 포함
+
+# 데이터 파일
+*.csv
+!results/**/*.csv  # 결과 csv는 포함!
+*.json
+!configs/*.json    # 설정 json은 포함!
+*.xml
+
+# 이미지/비디오 (원본 데이터만 제외)
+datasets/**/*.jpg
+datasets/**/*.png
+data/**/*.jpg
+data/**/*.png
+
+# 결과 이미지는 포함!
+!results/**/*.jpg
+!results/**/*.png
+!samples/**/*.jpg
+!samples/**/*.png
+!demo/**/*.jpg
+!demo/**/*.png
+!demo/**/*.gif
+
+*.mp4
+*.avi
+!demo/**/*.mp4  # 데모 영상은 포함!
+
+# ========== 학습된 모델 (선택적) ==========
+# 중간 체크포인트 제외
+**/weights/last*.pt
+**/weights/epoch*.pt
+*.ckpt
+
+# 최종 모델은 포함!
+!**/weights/best.pt
+!models/final/*.pt
+!models/final/*.pth
+
+# TensorFlow 모델 제외
+*.h5
+*.pb
+*.hdf5
+
+# 기타 모델
+*.pkl
+*.pickle
+*.joblib
+
+# ========== 학습 결과 (선택적) ==========
+# YOLO 캐시 제외
+runs/**/labels.cache
+runs/**/train_batch*.jpg
+
+# 중요 결과는 포함!
+!runs/**/results.csv
+!runs/**/results.png
+!runs/**/confusion_matrix.png
+!runs/**/F1_curve.png
+!runs/**/P_curve.png
+!runs/**/R_curve.png
+!runs/**/PR_curve.png
+
+# 로그 파일
+*.log
+logs/
+!results/**/*.log  # 최종 로그는 포함
+tensorboard/
+wandb/
+
+# ========== YOLO 관련 ==========
+# YOLOv5 클론 (외부 라이브러리)
+yolov5/
+!yolov5/.gitkeep
+
+# ========== Python ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+venv/
+env/
+.venv
+
+# ========== Jupyter Notebook ==========
+.ipynb_checkpoints/
+
+# Notebook 출력은 포함! (포트폴리오용)
+# (기본적으로 .ipynb는 출력 포함되어 커밋됨)
+
+# ========== IDE ==========
+.vscode/
+.idea/
+*.sublime-*
+
+# ========== OS ==========
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ========== 기타 ==========
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# 압축 파일
+*.zip
+*.tar.gz
+*.rar
+!releases/*.zip  # 릴리즈 패키지는 포함
+
+# 환경 변수
+.env
+.env.local
+
+# ========== 프로젝트 특화 ==========
+# 개인 실험 노트
+experiments/scratch/
+temp/
+downloads/
+
+# ========== 명시적 포함 ==========
+!README.md
+!LICENSE
+!requirements.txt
+!.gitkeep
